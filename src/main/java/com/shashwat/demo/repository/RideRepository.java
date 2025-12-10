@@ -1,0 +1,12 @@
+package com.shashwat.demo.repository;
+
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import com.shashwat.demo.model.Ride;
+
+import java.util.List;
+
+public interface RideRepository extends MongoRepository<Ride, String> {
+    List<Ride> findByStatus(String status);
+    List<Ride> findByUserId(String userId);
+}
